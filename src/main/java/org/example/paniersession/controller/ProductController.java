@@ -15,21 +15,22 @@ public class ProductController {
         this.productService = productService;
     }
 
+
     @PostMapping
     public void addProduct(@RequestBody Product product) {
         productService.addProduct(product);
     }
 
-    @GetMapping("/products")
+    @GetMapping("/all")
     public Map<Integer, Product> getProducts() {
         return productService.getProducts();
     }
 
-    @DeleteMapping
-    public void deleteProduct(@RequestBody Product product) {
-        productService.deleteProduct(product);
-
+    @DeleteMapping("/{id}")
+    public void deleteProduct(@PathVariable int id) {
+        productService.deleteProduct(id);
     }
+
 
     @GetMapping("/total")
     public int getTotal() {

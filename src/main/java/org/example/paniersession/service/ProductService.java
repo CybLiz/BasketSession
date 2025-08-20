@@ -33,12 +33,11 @@ public class ProductService {
     }
 
     //Delete a product from basket
-    public Map<Integer, Product> deleteProduct(Product product) {
+    public Map<Integer, Product> deleteProduct(int productId) {
         Map<Integer, Product> map = (Map<Integer, Product>) session.getAttribute("MyProduct");
         if (map != null) {
-            map.remove(cpt);
+            map.entrySet().removeIf(entry -> entry.getValue().getId() == productId);
             session.setAttribute("MyProduct", map);
-
         }
         return map;
     }
