@@ -52,7 +52,5 @@ public class ProductService {
         return map.values().stream()
                 .mapToInt(Product::getPrice)
                 .sum();
-
-
     }
 }

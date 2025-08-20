@@ -15,7 +15,6 @@ public class ProductController {
         this.productService = productService;
     }
 
-
     @PostMapping
     public void addProduct(@RequestBody Product product) {
         productService.addProduct(product);
@@ -31,11 +30,8 @@ public class ProductController {
         productService.deleteProduct(id);
     }
 
-
     @GetMapping("/total")
     public int getTotal() {
         return productService.total();
     }
-
-
 }
